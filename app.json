@@ -28,19 +28,17 @@
       "package": "com.simpleaillc.mireaprep",
       "versionCode": 3
     },
-    "extra": {
-      "eas": {
-        "projectId": "YOUR_EAS_PROJECT_ID"
-      }
-    },
     "plugins": [
-      [
-        "expo-haptics",
-        {}
-      ]
+      "expo-font"
     ],
     "assetBundlePatterns": [
       "**/*"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "f29bf63d-dec0-43ac-afdf-8b39f72c1a86"
+      }
+    },
+    "owner": "asilyas988"
   }
 }
