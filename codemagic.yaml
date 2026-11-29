@@ -23,21 +23,18 @@ workflows:
         script: npm install
 
       - name: Set up EAS CLI
-        script: npm install -g eas-cli
+        script: npm install -g eas-cli@latest
 
       - name: Verify Expo auth
         script: eas whoami
 
-      - name: Diagnose Expo config
-        script: |
-          EXPO_DEBUG=1 npx expo config --json
-      - name: EAS build — iOS production
+      - name: Build and submit to App Store Connect
         script: |
           eas build \
             --platform ios \
             --profile production \
             --non-interactive \
-            --no-wait
+            --auto-submit
 
     publishing:
       email:
