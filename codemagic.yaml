@@ -7,7 +7,7 @@ workflows:
     environment:
       groups:
         - expo_credentials
-      node: 22.11.0
+      node: 22.13.0
       xcode: latest
       cocoapods: default
 
@@ -27,6 +27,33 @@ workflows:
 
       - name: Verify Expo auth
         script: eas whoami
+
+      - name: Verify App Store identifiers
+        script: |
+          node <<'NODE'
+          const fs = require('fs');
+
+          const app = JSON.parse(fs.readFileSync('app.json', 'utf8')).expo;
+          const eas = JSON.parse(fs.readFileSync('eas.json', 'utf8'));
+          const iosSubmit = eas.submit?.production?.ios || {};
+
+          if (app?.ios?.bundleIdentifier !== 'com.simpleai.realestate') {
+            console.error(`app.json bundleIdentifier is "${app?.ios?.bundleIdentifier}". Expected "com.simpleai.realestate".`);
+            process.exit(1);
+          }
+
+          if (String(iosSubmit.ascAppId) !== '6836916373') {
+            console.error(`eas.json submit.production.ios.ascAppId is "${iosSubmit.ascAppId}". Expected "6836916373".`);
+            process.exit(1);
+          }
+
+          if (iosSubmit.appleTeamId !== '4P5W97X6P8') {
+            console.error(`eas.json submit.production.ios.appleTeamId is "${iosSubmit.appleTeamId}". Expected "4P5W97X6P8".`);
+            process.exit(1);
+          }
+
+          console.log('App Store identifiers match.');
+          NODE
 
       - name: Build and submit to App Store Connect
         script: |

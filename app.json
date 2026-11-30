@@ -13,7 +13,7 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.simpleaillc.mireaprep",
+      "bundleIdentifier": "com.simpleai.realestate",
       "buildNumber": "3",
       "infoPlist": {
         "NSUserTrackingUsageDescription": "This app does not track you.",
@@ -26,7 +26,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1E3A5F"
       },
-      "package": "com.simpleaillc.mireaprep",
+      "package": "com.simpleai.realestate",
       "versionCode": 3
     },
     "plugins": [
